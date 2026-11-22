@@ -251,8 +251,3 @@ def combine_audio_chunks():
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=3000)
-
-def format_loadconfig_error(exc: Exception) -> str:
-    """Return a concise single-line summary for load_config exceptions."""
-    msg = str(exc).strip().splitlines()[0] if str(exc).strip() else exc.__class__.__name__
-    return f"[load_config] {msg}"
