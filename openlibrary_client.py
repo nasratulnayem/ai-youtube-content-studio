@@ -23,10 +23,3 @@ def download_ebook(url, dest_path):
     with open(dest_path, 'wb') as f:
         for chunk in response.iter_content(chunk_size=8192):
             f.write(chunk)
-
-def merge_searchbooks_defaults(overrides=None) -> dict:
-    """Combine caller options with default get_book_details settings."""
-    base = {"enabled": True, "source": "openlibrary_client.py", "target": "search_books"}
-    if isinstance(overrides, dict):
-        base.update({k: v for k, v in overrides.items() if v is not None})
-    return base
