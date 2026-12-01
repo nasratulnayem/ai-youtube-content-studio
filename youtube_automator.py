@@ -303,10 +303,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-def normalize_resizeandcroptofill_input(raw_value, fallback=""):
-    """Strip surrounding whitespace from resize_and_crop_to_fill input or return fallback."""
-    if raw_value is None:
-        return fallback
-    cleaned = str(raw_value).strip()
-    return cleaned if cleaned else fallback
