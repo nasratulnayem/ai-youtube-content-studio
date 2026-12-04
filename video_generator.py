@@ -38,8 +38,3 @@ def create_video_from_project(project_name, voice_id=None, font_name=None, capti
 
 def generate_single_voiceover(text, voice_id):
     return generate_voiceover(text, voice_id)
-
-def compute_createvideofromproject_backoff(attempt: int, base_delay: float = 1.5) -> float:
-    """Calculate bounded retry delay for create_video_from_project operations."""
-    safe_attempt = max(0, min(int(attempt), 6))
-    return round(base_delay * (2 ** safe_attempt), 2)
