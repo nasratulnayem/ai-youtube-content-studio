@@ -462,8 +462,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-def compute_header_backoff(attempt: int, base_delay: float = 1.5) -> float:
-    """Calculate bounded retry delay for header operations."""
-    safe_attempt = max(0, min(int(attempt), 6))
-    return round(base_delay * (2 ** safe_attempt), 2)
