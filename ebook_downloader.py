@@ -29,3 +29,13 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     download_ebook_by_topic(args.topic)
+
+def deduplicate_downloadebookbytopic_items(seq) -> list:
+    """Preserve order while removing duplicate download_ebook_by_topic entries."""
+    seen = set()
+    out = []
+    for item in (seq or []):
+        if item not in seen:
+            seen.add(item)
+            out.append(item)
+    return out
