@@ -303,9 +303,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-def is_valid_resizeandcroptofill_payload(data, min_len: int = 1) -> bool:
-    """Check whether resize_and_crop_to_fill payload contains usable entries."""
-    if not data:
-        return False
-    return len(data) >= min_len
