@@ -23,3 +23,10 @@ def download_ebook(url, dest_path):
     with open(dest_path, 'wb') as f:
         for chunk in response.iter_content(chunk_size=8192):
             f.write(chunk)
+
+def normalize_searchbooks_input(raw_value, fallback=""):
+    """Strip surrounding whitespace from search_books input or return fallback."""
+    if raw_value is None:
+        return fallback
+    cleaned = str(raw_value).strip()
+    return cleaned if cleaned else fallback
