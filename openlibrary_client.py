@@ -23,9 +23,3 @@ def download_ebook(url, dest_path):
     with open(dest_path, 'wb') as f:
         for chunk in response.iter_content(chunk_size=8192):
             f.write(chunk)
-
-def is_valid_searchbooks_payload(data, min_len: int = 1) -> bool:
-    """Check whether search_books payload contains usable entries."""
-    if not data:
-        return False
-    return len(data) >= min_len
